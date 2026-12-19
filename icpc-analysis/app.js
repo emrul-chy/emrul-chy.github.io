@@ -2,6 +2,19 @@
   const DATA = window.ICPC_DATA;
   const C = window.ICPCCharts;
 
+  const FOREIGN_UNIVS = new Set([
+    "Shanghai Jiao Tong University",
+    "Fudan University",
+    "National Taiwan University",
+    "Institute of Engineering, Tribhuvan University",
+    "Butwal Multiple Campus",
+    "Nepathya College",
+    "Banaras Hindu University",
+    "Jadavpur University, Kolkata",
+    "The LNM Institute of Information Technology",
+    "University of Central Lancashire",
+  ]);
+
   const UNIV_COLORS = {
     "Bangladesh University of Engineering and Technology": "#60a5fa",
     "University of Dhaka": "#34d399",
@@ -97,6 +110,7 @@
     contests.forEach((c) => {
       const byUniv = new Map();
       c.rows.forEach((r) => {
+        if (FOREIGN_UNIVS.has(r.inst)) return;
         const u = ensure(r.inst);
         u.teams++;
         u.entries.push({ year: c.year, ...r, fieldSize: c.teamCount, univCount: c.univCount });
