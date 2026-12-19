@@ -680,6 +680,21 @@
     const muted = isLight ? "#4b5563" : "#9aa0a6";
 
     const clone = svg.cloneNode(true);
+    clone.querySelectorAll(".axis-text").forEach((t) => {
+      if (!t.getAttribute("fill")) t.setAttribute("fill", muted);
+      t.setAttribute("font-family", "Inter, -apple-system, sans-serif");
+      t.setAttribute("font-size", "11px");
+    });
+    clone.querySelectorAll(".axis-label").forEach((t) => {
+      if (!t.getAttribute("fill")) t.setAttribute("fill", muted);
+      t.setAttribute("font-family", "Inter, -apple-system, sans-serif");
+      t.setAttribute("font-size", "11px");
+      t.setAttribute("font-weight", "600");
+    });
+    clone.querySelectorAll(".grid-line").forEach((l) => {
+      l.setAttribute("stroke", isLight ? "#e5e7eb" : "rgba(255,255,255,0.08)");
+      l.setAttribute("stroke-width", "1");
+    });
     const svgStr = new XMLSerializer().serializeToString(clone)
       .replace(/var\(--text-dim\)/g, muted)
       .replace(/var\(--text-muted\)/g, muted)
