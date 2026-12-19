@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICPC Asia Dhaka Regional — University Rankings &amp; Standings (2014–2026)</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>ICPC Asia Dhaka Regional</h1>
+        <p class="subtitle">University Rankings &amp; Standings · 2014–2026 (11 Contests)</p>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="themeToggle" class="btn-icon" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabbar" role="tablist" aria-label="Dashboard sections">
+      <button class="tab-btn active" data-tab="rankings" role="tab" aria-selected="true">University Rankings</button>
+      <button class="tab-btn" data-tab="standings" role="tab" aria-selected="false">Standings Explorer</button>
+      <button class="tab-btn" data-tab="trends" role="tab" aria-selected="false">Trends &amp; H2H</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: UNIVERSITY RANKINGS (DEFAULT, FOCUSED) -->
+    <section id="tab-rankings" class="tab-panel active" role="tabpanel">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>University Performance Summary (2014–2026)</h2>
+            <p class="card-sub">Factual summary for visualization only. Click any column header to sort, or click a university for its year-by-year history.</p>
+          </div>
+          <div class="inline-controls">
+            <div class="seg-toggle rank-basis-toggle" role="group" aria-label="Rank basis">
+              <button type="button" class="seg-btn active" data-basis="team">Best Team Rank</button>
+              <button type="button" class="seg-btn" data-basis="univ">University Rank</button>
+            </div>
+            <input type="search" id="univTableSearch" placeholder="Search university or acronym..." class="input-sm" />
+            <select id="univMinYears" class="input-sm" aria-label="Minimum years attended">
+              <option value="1">All (1+ yrs)</option>
+              <option value="3">3+ years</option>
+              <option value="5">5+ years</option>
+              <option value="8">8+ years</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="univLeaderboardTable">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th data-sort="name">University</th>
+                <th data-sort="wins" class="num">Titles</th>
+                <th data-sort="top3" class="num">Top 3</th>
+                <th data-sort="top10" class="num">Top 10</th>
+                <th data-sort="bestRank" class="num">Best Rank</th>
+                <th data-sort="avgBestRank" class="num">Avg Best</th>
+                <th data-sort="teams" class="num">Teams</th>
+                <th data-sort="yearsCount" class="num">Years</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Top Universities Trajectory (Best Rank per Year)</h2>
+            <p class="card-sub">Tracks each university's highest-ranked team (#1 at the top). Click chips to toggle.</p>
+          </div>
+          <div class="inline-controls">
+            <div class="seg-toggle rank-basis-toggle" role="group" aria-label="Rank basis">
+              <button type="button" class="seg-btn active" data-basis="team">Best Team Rank</button>
+              <button type="button" class="seg-btn" data-basis="univ">University Rank</button>
+            </div>
+            <select id="trajAddSelect" class="input-sm" aria-label="Add university">
+              <option value="">+ Add university...</option>
+            </select>
+            <select id="trajScaleSelect" class="input-sm" aria-label="Y-axis scale">
+              <option value="top25">Top 25</option>
+              <option value="top60">Top 60</option>
+              <option value="all">Full Field</option>
+            </select>
+          </div>
+        </div>
+        <div class="chip-bar" id="trajChips"></div>
+        <div id="chartTrajectory" class="chart-box chart-tall"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: STANDINGS EXPLORER -->
+    <section id="tab-standings" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="standingsTitle">Standings Explorer</h2>
+            <p class="card-sub" id="standingsSubtitle">Browse any contest from 2014 to 2026</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <select id="stYearSelect" class="input-sm" aria-label="Select year">
+            <option value="all">All Years (2014–2026)</option>
+          </select>
+          <input type="search" id="stSearch" class="input-sm grow" placeholder="Search team, university, or acronym..." />
+          <select id="stUnivSelect" class="input-sm" aria-label="Filter by university">
+            <option value="">All Universities</option>
+          </select>
+          <select id="stRankSelect" class="input-sm" aria-label="Filter by rank cutoff">
+            <option value="0">All Ranks</option>
+            <option value="1">Champions (#1)</option>
+            <option value="3">Top 3</option>
+            <option value="10">Top 10</option>
+            <option value="20">Top 20</option>
+            <option value="50">Top 50</option>
+          </select>
+        </div>
+
+        <div class="results-meta" id="stMeta"></div>
+        <div class="table-wrap">
+          <table class="data-table standings-table" id="standingsTable">
+            <thead id="standingsHead"></thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="stPagination"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRENDS & H2H -->
+    <section id="tab-trends" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Champions Timeline (2014–2026)</h2>
+            <p class="card-sub">Click any year to open its full standings. Missing from local files: 2015, 2022.</p>
+          </div>
+        </div>
+        <div class="champions-strip" id="championsStrip"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Field Growth</h2>
+              <p class="card-sub">Teams vs unique universities per year</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot" style="background:#60a5fa"></i>Teams</span>
+              <span><i class="dot" style="background:#a78bfa"></i>Universities</span>
+            </div>
+          </div>
+          <div id="chartGrowth" class="chart-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Difficulty Trend</h2>
+              <p class="card-sub">Max solved vs average solved</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot" style="background:#eab308"></i>Max</span>
+              <span><i class="dot" style="background:#34d399"></i>Avg</span>
+            </div>
+          </div>
+          <div id="chartDifficulty" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Head-to-Head Comparison</h2>
+            <p class="card-sub">Compare any two universities across all shared contests</p>
+          </div>
+          <div class="inline-controls">
+            <div class="seg-toggle rank-basis-toggle" role="group" aria-label="Rank basis">
+              <button type="button" class="seg-btn active" data-basis="team">Best Team Rank</button>
+              <button type="button" class="seg-btn" data-basis="univ">University Rank</button>
+            </div>
+            <select id="h2hA" class="input-sm" aria-label="First university"></select>
+            <span class="vs-badge">VS</span>
+            <select id="h2hB" class="input-sm" aria-label="Second university"></select>
+          </div>
+        </div>
+        <div id="h2hSummary" class="h2h-summary"></div>
+        <div class="table-wrap" style="margin-top:18px">
+          <table class="data-table" id="h2hTable">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th id="h2hColA">Univ A</th>
+                <th id="h2hColB">Univ B</th>
+                <th>Winner</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- University Detail Modal -->
+  <div class="modal-backdrop" id="univModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="univModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="univModalTitle">University</h2>
+          <p class="card-sub" id="univModalSub"></p>
+        </div>
+        <button class="btn-icon" id="univModalClose" aria-label="Close modal">✕</button>
+      </div>
+      <div class="kpi-grid kpi-compact" id="univModalKpis"></div>
+      <div id="univModalChart" class="chart-box" style="margin-top:16px"></div>
+      <div class="table-wrap" style="margin-top:16px; max-height:320px; overflow:auto">
+        <table class="data-table" id="univModalTable">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th class="num">Rank</th>
+              <th>Team</th>
+              <th class="num">Solved</th>
+              <th class="num">Penalty</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <footer class="footer">
+    <p>ICPC Asia Dhaka Regional (2014–2026) · Data from icpc.global &amp; BAPSOJ</p>
+  </footer>
+
+  <script src="data/standings_data.js?v=2"></script>
+  <script src="charts.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
