@@ -671,8 +671,8 @@
     e.target.value = "";
   });
   document.getElementById("trajScaleSelect").addEventListener("change", (e) => { state.trajScale = e.target.value; renderTrajectory(getContests(), computeUnivStats(getContests())); });
-  document.getElementById("downloadTrajBtn").addEventListener("click", () => {
-    const svg = document.querySelector("#chartTrajectory svg");
+  function exportSvgAsPng(svgSelector, title, filename) {
+    const svg = document.querySelector(svgSelector);
     if (!svg) return;
     const isLight = document.documentElement.dataset.theme === "light";
     const bg = isLight ? "#ffffff" : "#111419";
@@ -680,8 +680,7 @@
     const muted = isLight ? "#4b5563" : "#9aa0a6";
 
     const clone = svg.cloneNode(true);
-    // Resolve CSS variables in cloned SVG for standalone rendering
-    let svgStr = new XMLSerializer().serializeToString(clone)
+    const svgStr = new XMLSerializer().serializeToString(clone)
       .replace(/var\(--text-dim\)/g, muted)
       .replace(/var\(--text-muted\)/g, muted)
       .replace(/var\(--text\)/g, fg)
@@ -705,8 +704,7 @@
 
     ctx.fillStyle = fg;
     ctx.font = "bold 16px Inter, -apple-system, sans-serif";
-    const basisLabel = state.rankBasis === "univ" ? "University Rank" : "Best Team Rank";
-    ctx.fillText(`ICPC Asia Dhaka Regional — ${basisLabel} Trajectory (2010–2026)`, 24, 28);
+    ctx.fillText(title, 24, 28);
 
     ctx.fillStyle = muted;
     ctx.font = "11px Inter, -apple-system, sans-serif";
@@ -719,13 +717,33 @@
       ctx.drawImage(img, 0, padTop, w, h);
       URL.revokeObjectURL(url);
       const a = document.createElement("a");
-      a.download = `icpc-dhaka-${state.rankBasis}-trajectory.png`;
+      a.download = filename;
       a.href = canvas.toDataURL("image/png");
       document.body.appendChild(a);
       a.click();
       a.remove();
     };
     img.src = url;
+  }
+
+  document.getElementById("downloadTrajBtn").addEventListener("click", () => {
+    const basisLabel = state.rankBasis === "univ" ? "University Rank" : "Best Team Rank";
+    exportSvgAsPng(
+      "#chartTrajectory svg",
+      `ICPC Asia Dhaka Regional — ${basisLabel} Trajectory (2010–2026)`,
+      `icpc-dhaka-${state.rankBasis}-trajectory.png`
+    );
+  });
+
+  document.getElementById("downloadUnivModalBtn").addEventListener("click", () => {
+    const title = document.getElementById("univModalTitle").textContent || "University";
+    const basisLabel = state.rankBasis === "univ" ? "University Rank" : "Best Team Rank";
+    const slug = title.split("—")[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    exportSvgAsPng(
+      "#univModalChart svg",
+      `${title} — ${basisLabel} (2010–2026)`,
+      `icpc-dhaka-${slug}-${state.rankBasis}.png`
+    );
   });
   document.getElementById("h2hA").addEventListener("change", (e) => { state.h2hA = e.target.value; renderH2H(getContests(), computeUnivStats(getContests())); });
   document.getElementById("h2hB").addEventListener("change", (e) => { state.h2hB = e.target.value; renderH2H(getContests(), computeUnivStats(getContests())); });
