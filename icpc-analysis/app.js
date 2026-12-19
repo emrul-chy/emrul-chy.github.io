@@ -57,7 +57,7 @@
     ],
     trajScale: "top25",
     h2hA: "Bangladesh University of Engineering and Technology",
-    h2hB: "University of Dhaka",
+    h2hB: "Shahjalal University of Science and Technology",
     stYear: "2026",
     stSearch: "",
     stUniv: "",
