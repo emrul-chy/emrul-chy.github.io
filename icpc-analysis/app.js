@@ -279,6 +279,12 @@
       };
     });
 
+    const trajTitle = document.getElementById("trajTitle");
+    if (trajTitle) {
+      trajTitle.textContent = state.rankBasis === "univ"
+        ? "Top Universities Trajectory — Best University Rank"
+        : "Top Universities Trajectory — Best Team Rank";
+    }
     C.renderMultiLineChart(document.getElementById("chartTrajectory"), {
       width: 960,
       height: 340,
@@ -742,7 +748,7 @@
   }
 
   document.getElementById("downloadTrajBtn").addEventListener("click", () => {
-    const basisLabel = state.rankBasis === "univ" ? "University Rank" : "Best Team Rank";
+    const basisLabel = state.rankBasis === "univ" ? "Best University Rank" : "Best Team Rank";
     exportSvgAsPng(
       "#chartTrajectory svg",
       `ICPC Asia Dhaka Regional — ${basisLabel} Trajectory (2010–2026)`,
@@ -752,7 +758,7 @@
 
   document.getElementById("downloadUnivModalBtn").addEventListener("click", () => {
     const title = document.getElementById("univModalTitle").textContent || "University";
-    const basisLabel = state.rankBasis === "univ" ? "University Rank" : "Best Team Rank";
+    const basisLabel = state.rankBasis === "univ" ? "Best University Rank" : "Best Team Rank";
     const slug = title.split("—")[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
     exportSvgAsPng(
       "#univModalChart svg",
