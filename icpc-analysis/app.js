@@ -585,13 +585,14 @@
     const u = map.get(inst);
     if (!u) return;
 
+    const basisLabel = state.rankBasis === "univ" ? "Best Univ Rank" : "Best Team Rank";
     document.getElementById("univModalTitle").textContent = `${u.short} — ${u.name}`;
-    document.getElementById("univModalSub").textContent = `${u.yearsCount} contests · ${u.teams} team appearances`;
+    document.getElementById("univModalSub").textContent = `${u.yearsCount} contests · ${u.teams} team appearances · Chart showing ${basisLabel}`;
     document.getElementById("univModalKpis").innerHTML = [
       { l: "Titles", v: u.wins },
       { l: "Top 3", v: u.top3 },
       { l: "Top 10", v: u.top10 },
-      { l: "Best Rank", v: `#${u.bestRank} (${u.bestYear})` },
+      { l: basisLabel, v: `#${u.bestRank} (${u.bestYear})` },
       { l: "Avg Best", v: `#${u.avgBestRank.toFixed(1)}` },
     ].map((k) => `
       <div class="kpi-card" style="padding:12px 14px">
@@ -613,6 +614,7 @@
       <tr>
         <td><strong>${e.year}</strong></td>
         <td class="num">${rankBadge(e.rank)}</td>
+        <td class="num">${rankBadge(e.univRank)}</td>
         <td><strong>${esc(e.team)}</strong></td>
         <td class="num">${e.solved}</td>
         <td class="num">${e.penalty !== null && e.penalty !== undefined ? e.penalty : "—"}</td>
